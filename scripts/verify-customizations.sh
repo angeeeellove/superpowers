@@ -11,7 +11,7 @@ check() { # check <文件> <固定串> <说明>
   if grep -qF -- "$pattern" "$file" 2>/dev/null; then
     echo "PASS  $desc"
   else
-    echo "FAIL  $desc （缺失于 $file）"
+    echo "FAIL  $desc （缺失于 ${file}）"
     fail=1
   fi
 }
@@ -66,5 +66,15 @@ check skills/task-sizing/SKILL.md '拿不准按上一级走'  '分级：升级�
 # ── L2：brainstorming Step 0 规模门 ──
 check skills/brainstorming/SKILL.md 'Task Sizing (hcj custom'  'brainstorming：Step 0 规模门'
 check skills/brainstorming/SKILL.md 'superpowers:task-sizing'  'brainstorming：指向 task-sizing'
+
+# ── hcj.7：验收场景前置 ──
+check skills/writing-plans/SKILL.md 'Acceptance Scenarios'            '计划：Acceptance Scenarios 节（hcj）'
+check skills/task-sizing/SKILL.md  '验收场景前置'                      '分级：验收场景前置节'
+check skills/test-scoping/SKILL.md '从验收场景导出测试'                '分级：场景导出测试节'
+# ── hcj.7：修复三态判据 ──
+check skills/verification-before-completion/SKILL.md 'Fix Verdict (hcj custom' '验证：三态判据节'
+check skills/verification-before-completion/SKILL.md '范围契约'                  '验证：场景即范围契约'
+# ── hcj.7：SDD 主会话纪律 ──
+check skills/subagent-driven-development/SKILL.md 'Dispatch-only (hcj custom' 'SDD：主会话只派发'
 
 exit $fail
