@@ -29,6 +29,10 @@ description: Use when a task's size is unclear, or before entering any full proc
 | L2 | 一句话方案（改哪、怎么改）→ 做 → 验证收尾。**不产出计划文件** |
 | L3 | `superpowers:brainstorming` 完整流程 → `superpowers:writing-plans` → 执行 → 验证。**计划文件仅此级产出** |
 
+## 验收场景前置（hcj custom）
+
+L3 进入完整流程时，需求必须在设计阶段固化为验收场景（WHEN/THEN，每场景一行），计划文件必须携带（见 `superpowers:writing-plans` 的 Acceptance Scenarios）。拿不出场景清单说明需求还没想清——先回 brainstorming，不要开工。
+
 ## Common Rationalizations
 
 | 借口 | 现实 |

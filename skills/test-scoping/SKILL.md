@@ -29,6 +29,10 @@ TDD 要求先写测试再写实现，**不等于**给每个类配测试；纯数
 
 优先纯 Mock 单测（Mockito + 反射注入依赖），避免重量级 `@SpringBootTest`。
 
+## 从验收场景导出测试（hcj custom）
+
+计划携带 WHEN/THEN 验收场景时，S1 测试从场景直接导出：每个场景至少一条测试（WHEN/THEN → act/assert），导出后仍按本表判级。某场景判 S0/S2 必须写明豁免理由；场景在、测试无、豁免无 = 需求缺口，回报而非跳过。
+
 ## Common Rationalizations
 
 | 借口 | 现实 |

@@ -67,6 +67,8 @@ independently testable deliverable.
 **Spec:** [path to the spec/design doc this plan implements — the plan
 argues from the spec, so the spec travels with it; executors read both]
 
+**Acceptance Scenarios:** [hcj custom — WHEN/THEN 验收场景清单，从 spec 逐条提取，每场景一行；每个 S1 任务至少映射一个场景，verification 以场景清单为范围契约]
+
 ## Global Constraints
 
 [The spec's project-wide requirements — version floors, dependency limits,
