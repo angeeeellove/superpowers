@@ -39,6 +39,12 @@ Skip any step = lying, not verifying
 
 Run `git diff` and audit it: **no unrelated changes** (every hunk traces to the task), **no debug residue** (`System.out`/`console.log`, commented-out code, hardcoded secrets), **no AI slop** (speculative rewrites, dead abstractions, references to renamed/deleted things). Residue in the diff = work not done. Fix it, don't excuse it.
 
+## Fix Verdict (hcj custom — 修复三态判据)
+
+修复类工作的完成声明必须带三态结论：**verified**（原症状复现测试通过）/ **partial**（部分修复，逐条列出残留）/ **failed**（未修复）。只有 verified 允许声称「修好」；partial/failed 必须携带残留清单，不得升格为完成。
+
+验收场景清单是范围契约（hcj custom）：完成声明前对照场景逐条对账，未验证场景 = 范围缺口，必须显式披露——悄悄砍范围与没做完同罪。
+
 ## Common Failures
 
 | Claim | Requires | Not Sufficient |
