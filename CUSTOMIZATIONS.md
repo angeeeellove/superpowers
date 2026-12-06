@@ -33,6 +33,9 @@
 | 6 | `skills/dispatching-parallel-agents/SKILL.md` | 并行度上限 3；文件互斥才并行，有共享文件/接口耦合降级串行 | 自有成本纪律 | ✅（v7.0.2-hcj.4）：Parallelism Cap 节内嵌 |
 | 7 | `skills/executing-plans/SKILL.md` | 开头加态势盘点：当前分支/worktree/相关工单/项目约定 | tony `situate` | ✅（v7.0.2-hcj.4）：Situate 段落入 Setup，盘点结论入 ledger（分支/worktree 官方已有，hook 补工单关联+项目约定） |
 | 8 | `skills/brainstorming/SKILL.md` | 顶部规模分级门：L1 直接做、L2 一句话方案、仅 L3 进全流程且仅 L3 产出计划文件 | 自有核心规则 1 | ✅（v7.0.2-hcj.6）：Task Sizing Step 0 闸门内嵌，分级表由 L1 `task-sizing` skill 承载（brainstorming 为官方最高频改动文件，严格薄改） |
+| 9 | `skills/writing-plans/SKILL.md` + `task-sizing` + `test-scoping` | L3 验收场景前置：计划头强制 Acceptance Scenarios（WHEN/THEN），S1 测试从场景导出 | Spec Kit/OpenSpec 思想（2026-12 技术雷达） | ✅（v7.0.2-hcj.7） |
+| 10 | `skills/verification-before-completion/SKILL.md` | Fix Verdict 三态判据（verified/partial/failed，只有 verified 允许声称修好）+ 场景清单即范围契约（未验证场景显式披露） | Spec Kit converge/bug 三态（2026-12 技术雷达） | ✅（v7.0.2-hcj.7） |
+| 11 | `skills/subagent-driven-development/SKILL.md` | Dispatch-only：controller 只派发/评审/裁决，主会话不写实现代码 | GSD 上下文隔离思想（2026-12 技术雷达） | ✅（v7.0.2-hcj.7） |
 
 ## 留守 L0（不进 fork）
 
@@ -72,3 +75,4 @@ tony/skills 的依赖升级类（ruff/terraform/package-updater，非 Maven 体�
 - 2026-11-15 批次 4（`v7.0.2-hcj.5`）：`spike` skill 落地（与官方轻量形态分工：隔离纪律/结构化比选/3 轮收敛熔断/决策记录）；断言扩至 24 项；批次 3 曾于另一会话完成、本会话核查断言后补推送 hcj.4。**定制线仅剩 #8 brainstorming 规模门（⏸ 等观察结论）**
 - 2026-11-15 规模门（`v7.0.2-hcj.6`）：实测确认 7.0.2 对 L2 仍有仪式感 → brainstorming Task Sizing Step 0 + `task-sizing` skill 落地；断言扩至 29 项。**13 个定制点全部收口：11 落地 + 2 取消（官方原生覆盖）**。后续顺序：①安装切换（卸官方版 → fork marketplace）→ ②CLAUDE.md 指针化收缩（**必须先装后缩**，避免约束真空）→ ③Actions 自动同步 workflow
 - 2026-12-06 簿记修正：`task-sizing` 补入 L1 表（#5）；收口统计由「12 点：9 落地 + 3 取消」修正为「13 点：11 落地 + 2 取消」（按表实数核对，2026-12-06 对照上游 v7.0.2 审计发现）
+- 2026-12-06 批次 5（`v7.0.2-hcj.7`）：验收场景前置（#9，跨 writing-plans/task-sizing/test-scoping）、修复三态判据与场景范围契约（#10）、SDD 主会话纪律（#11）落地；断言 29→35 项；顺带修复断言脚本潜伏 bug（FAIL 行多字节变量解析，bash 3.2）。来源：2026-12-06 技术雷达（Spec Kit 1.0/OpenSpec 2.0/GSD 归档转社区），借思想不借框架。**16 个定制点：14 落地 + 2 取消**
