@@ -76,5 +76,8 @@ check skills/verification-before-completion/SKILL.md 'Fix Verdict (hcj custom' '
 check skills/verification-before-completion/SKILL.md '范围契约'                  '验证：场景即范围契约'
 # ── hcj.7：SDD 主会话纪律 ──
 check skills/subagent-driven-development/SKILL.md 'Dispatch-only (hcj custom' 'SDD：主会话只派发'
+# ── hcj.8：测试纪律减量 ──
+check skills/test-scoping/SKILL.md '高风险语义' '分级：S1 高风险语义收窄（hcj.8）'
+check skills/test-scoping/SKILL.md '任务级红绿' '分级：任务级红绿批量（hcj.8）'
 
 exit $fail
