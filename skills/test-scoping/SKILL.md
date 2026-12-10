@@ -14,20 +14,22 @@ TDD 要求先写测试再写实现，**不等于**给每个类配测试；纯数
 ## 分级表
 
 - **🚫 S0 禁止测试**：纯 POJO（VO/DTO/Entity/Request/Response/Param，含 Lombok 生成）、MapStruct 声明式映射、常量类、纯声明枚举
-- **✅ S1 必须测试**（覆盖分支与边界，不写只走 happy path 的过场）：Service 业务方法（分支/计算/状态流转/异常路径）、非平凡工具算法、策略/责任链/规则引擎等模式实现、AOP 切面/自定义注解/TypeHandler 等框架扩展点、Convert 手写转换逻辑
-- **⚠️ S2 酌情**：纯透传 Controller 不写（集成测覆盖）；一行表达式不测
+- **✅ S1 必须测试**（只测高风险语义，不按分支数铺量；命中项仍要覆盖分支与边界，不写只走 happy path 的过场）：资损/安全/状态一致性语义的方法、非平凡工具算法与手写转换逻辑（Convert）、解析与对外契约、并发/缓存/事务边界、策略/责任链/规则引擎等模式实现、AOP 切面/自定义注解/TypeHandler 等框架扩展点
+- **⚠️ S2 酌情**：普通 Service 分支（参数判空、简单委托、不含上述高风险语义的分支组合）默认不测；纯透传 Controller 不写（集成测覆盖）；一行表达式不测
 
 ## 分级后走向
 
 | 级别 | 走向 |
 |---|---|
 | S0 | **不写测试**。直接实现 → `superpowers:verification-before-completion` 收尾。这是范围裁剪，不是逃避 TDD |
-| S1 | 走 `superpowers:test-driven-development` 完整 RED-GREEN-REFACTOR |
+| S1 | 走 `superpowers:test-driven-development` RED-GREEN-REFACTOR，按**任务级红绿**批量执行（见「测试形态」） |
 | S2 | 默认不测；仅当该逻辑出现过真实 bug、或承载资损/安全语义时，按 S1 处理 |
 
 ## 测试形态（S1 适用）
 
 优先纯 Mock 单测（Mockito + 反射注入依赖），避免重量级 `@SpringBootTest`。
+
+**任务级红绿（hcj custom）**：RED→GREEN 以任务为单位批量执行，不逐用例微循环——先写完本任务全部 S1 测试，一次运行确认失败（RED 只需一次，目的是证明每条测试真的在测东西），再一次实现转绿；GREEN 后为补边界追加的测试同样先红后绿。逐用例循环不是要求；TDD 的 Iron Law（没有失败测试不写实现）不变，批量先写测试即满足。
 
 ## 从验收场景导出测试（hcj custom）
 
@@ -43,7 +45,7 @@ TDD 要求先写测试再写实现，**不等于**给每个类配测试；纯数
 
 ## 双事实源
 
-本分级表与 ZCode 侧 `~/.zcode/AGENTS.md`「单元测试铁律」为同一内容两处全文——**改一处必过另一处**（ZCode 无 superpowers，须独立成立）。登记表见仓库根 `CUSTOMIZATIONS.md`。
+本分级表全文存于两处：本仓（开发源）与 team-ai-config 分发副本（同步到 `~/.zcode/skills/`）——**改一处必过另一处**。ZCode 侧 `~/.zcode/AGENTS.md` 仅保留指针（superpowers 流程纪律红线 1），指针表述与本表变更解耦、无需随动。登记表见仓库根 `CUSTOMIZATIONS.md`。
 
 ## Final Rule
 
