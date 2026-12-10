@@ -52,10 +52,9 @@ tony/skills 的依赖升级类（ruff/terraform/package-updater，非 Maven 体�
 
 ## 安装指向说明
 
-- `marketplace.json` 的 `source: "./"`：插件内容 = 检出工作区本身
-- 本地路径安装：本地 clone 停在本分支即可（推荐，契合 `~/git/superpowers` 固定路径约定）
-- fork 远端安装：需把 GitHub 仓库默认分支切到本分支（Settings → General → Default branch）
-- **快照刷新（2026-11-15 实测教训）**：目录源安装按 `plugin.json` 版本号快照复制到 cache——定制批次落地后必须同步 bump 版本号（与当批 tag 对齐），再在 Claude Code 执行 marketplace update + plugin update 才会刷新；版本号不动则快照停留在旧批
+- **分发通道（2026-12-10 起）**：teamai 统一分发——team-ai-config（分发仓）经 `teamai pull` 同步到 `~/.claude/skills/` 与 `~/.zcode/skills/`，Claude Code / ZCode 均从各自 skills 目录加载，不再走插件市场
+- Claude Code 侧 `superpowers@claude-plugins-official`（6.4.1，hcj.6 切换时漏卸）与 `superpowers@superpowers-dev`（hcj.6 快照）已于 2026-12-10 卸载，`superpowers-dev` marketplace 注册同步移除
+- `plugin.json`/`marketplace.json` 版本号随批次照常递增，仅作开发源标识；快照刷新要求（2026-11-15 实测教训）随市场通道退役而失效
 
 ## 同步合并流程（官方发版时）
 
@@ -77,3 +76,4 @@ tony/skills 的依赖升级类（ruff/terraform/package-updater，非 Maven 体�
 - 2026-12-06 簿记修正：`task-sizing` 补入 L1 表（#5）；收口统计由「12 点：9 落地 + 3 取消」修正为「13 点：11 落地 + 2 取消」（按表实数核对，2026-12-06 对照上游 v7.0.2 审计发现）
 - 2026-12-06 批次 5（`v7.0.2-hcj.7`）：验收场景前置（#9，跨 writing-plans/task-sizing/test-scoping）、修复三态判据与场景范围契约（#10）、SDD 主会话纪律（#11）落地；断言 29→35 项；顺带修复断言脚本潜伏 bug（FAIL 行多字节变量解析，bash 3.2）。来源：2026-12-06 技术雷达（Spec Kit 1.0/OpenSpec 2.0/GSD 归档转社区），借思想不借框架。**16 个定制点：14 落地 + 2 取消**
 - 2026-12-10 批次 6（`v7.0.2-hcj.8`）：测试纪律减量（L1 #1 修订）——S1 判据由「Service 业务方法（分支/计算/状态流转/异常路径）」收窄为高风险语义（资损/安全/状态一致性、非平凡算法、解析与对外契约、并发/缓存/事务边界、框架扩展点），普通 Service 分支（判空/简单委托）降级 S2；红绿改任务级批量（先写完全部 S1 测试→一次验红→一次实现转绿），取消逐用例微循环，Iron Law 保留；双事实源段落据实修正（test-scoping 与 task-sizing 两处；AGENTS.md/CLAUDE.md 均仅剩指针、无全文）。动机：模型能力上升期测试边际收益集中在高风险语义，仪式性分支测试是纯税——减量不减闸。断言 35→37 项
+- 2026-12-10 分发通道切换：Claude Code 卸载 `superpowers@claude-plugins-official`（6.4.1 官方旧版，hcj.6 切换时漏卸）与 `superpowers@superpowers-dev`（hcj.6 快照，hcj.7/hcj.8 均未刷新），移除 `superpowers-dev` marketplace 注册；skills 统一经 teamai 分发（team-ai-config → `~/.claude/skills` + `~/.zcode/skills`），hcj.8 内容经 `teamai pull` 验证已到两侧。插件市场快照通道退役，此后定制批次无需 marketplace update / plugin update
