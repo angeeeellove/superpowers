@@ -43,7 +43,7 @@ L3 进入完整流程时，需求必须在设计阶段固化为验收场景（WH
 
 ## 双事实源
 
-本分级表与 ZCode 侧 `~/.zcode/AGENTS.md`「superpowers 流程分级」各存全文——**改一处必过另一处**；Claude 侧 CLAUDE.md 同条目在定制版实际安装后收缩为指针，以本表为权威文本。
+本分级表全文存于两处：本仓（开发源）与 team-ai-config 分发副本（同步到 `~/.zcode/skills/`）——**改一处必过另一处**。ZCode 侧 `~/.zcode/AGENTS.md` 与 Claude 侧 CLAUDE.md 均仅保留指针（路由表行与流程红线），指针表述与本表变更解耦、无需随动。
 
 ## Final Rule
 
