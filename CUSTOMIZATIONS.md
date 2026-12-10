@@ -15,7 +15,7 @@
 
 | # | 路径 | 内容 | 来源 | 状态 |
 |---|---|---|---|---|
-| 1 | `skills/test-scoping/SKILL.md` | S0/S1/S2 测试必要性分级表（Java 企业栈特化：S0 纯 POJO/MapStruct/常量/枚举禁测；S1 Service 分支/算法/框架扩展点必测；S2 透传 Controller 不测；优先 Mockito 纯 Mock） | 自有 CLAUDE.md 测试铁律（全文下沉） | ✅ 已实施（v7.0.2-hcj.2） |
+| 1 | `skills/test-scoping/SKILL.md` | S0/S1/S2 测试必要性分级表（Java 企业栈特化：S0 纯 POJO/MapStruct/常量/枚举禁测；S1 高风险语义必测——资损/安全/状态一致性、非平凡算法、解析与对外契约、并发/缓存/事务边界、框架扩展点（hcj.8 由「Service 分支」收窄）；S2 普通 Service 分支默认不测；任务级红绿批量执行（hcj.8）；优先 Mockito 纯 Mock） | 自有 CLAUDE.md 测试铁律（全文下沉） | ✅ 已实施（v7.0.2-hcj.2；hcj.8 减量修订） |
 | 2 | `skills/disciplined-commit/SKILL.md` | 原子提交纪律：`type:中文描述` 规范、提交前安全检查（无调试残留/硬编码密钥） | tony/skills `commit` × 自有提交规范 | ✅ 已实施（v7.0.2-hcj.4） |
 | 3 | `skills/spike/SKILL.md` | worktree 中无提交技术验证 / 策略比选 / 多轮收敛 | tony/skills `spike` | ✅（v7.0.2-hcj.5）：与官方 brainstorming 轻量 spike 分工——官方管会话内随手验证，本 skill 管 L3 重档（隔离纪律/结构化比选/3 轮收敛熔断/决策记录） |
 | 4 | `scripts/verify-customizations.sh` | 定制断言脚本：grep 校验各 hook 行与关键表存在，合并后必跑 | 自有（tony evals 思想最小版） | ✅ 已实施（v7.0.2-hcj.2） |
@@ -76,3 +76,4 @@ tony/skills 的依赖升级类（ruff/terraform/package-updater，非 Maven 体�
 - 2026-11-15 规模门（`v7.0.2-hcj.6`）：实测确认 7.0.2 对 L2 仍有仪式感 → brainstorming Task Sizing Step 0 + `task-sizing` skill 落地；断言扩至 29 项。**13 个定制点全部收口：11 落地 + 2 取消（官方原生覆盖）**。后续顺序：①安装切换（卸官方版 → fork marketplace）→ ②CLAUDE.md 指针化收缩（**必须先装后缩**，避免约束真空）→ ③Actions 自动同步 workflow
 - 2026-12-06 簿记修正：`task-sizing` 补入 L1 表（#5）；收口统计由「12 点：9 落地 + 3 取消」修正为「13 点：11 落地 + 2 取消」（按表实数核对，2026-12-06 对照上游 v7.0.2 审计发现）
 - 2026-12-06 批次 5（`v7.0.2-hcj.7`）：验收场景前置（#9，跨 writing-plans/task-sizing/test-scoping）、修复三态判据与场景范围契约（#10）、SDD 主会话纪律（#11）落地；断言 29→35 项；顺带修复断言脚本潜伏 bug（FAIL 行多字节变量解析，bash 3.2）。来源：2026-12-06 技术雷达（Spec Kit 1.0/OpenSpec 2.0/GSD 归档转社区），借思想不借框架。**16 个定制点：14 落地 + 2 取消**
+- 2026-12-10 批次 6（`v7.0.2-hcj.8`）：测试纪律减量（L1 #1 修订）——S1 判据由「Service 业务方法（分支/计算/状态流转/异常路径）」收窄为高风险语义（资损/安全/状态一致性、非平凡算法、解析与对外契约、并发/缓存/事务边界、框架扩展点），普通 Service 分支（判空/简单委托）降级 S2；红绿改任务级批量（先写完全部 S1 测试→一次验红→一次实现转绿），取消逐用例微循环，Iron Law 保留；双事实源段落据实修正（test-scoping 与 task-sizing 两处；AGENTS.md/CLAUDE.md 均仅剩指针、无全文）。动机：模型能力上升期测试边际收益集中在高风险语义，仪式性分支测试是纯税——减量不减闸。断言 35→37 项
