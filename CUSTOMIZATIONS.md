@@ -20,6 +20,7 @@
 | 3 | `skills/spike/SKILL.md` | worktree 中无提交技术验证 / 策略比选 / 多轮收敛 | tony/skills `spike` | ✅（v7.0.2-hcj.5）：与官方 brainstorming 轻量 spike 分工——官方管会话内随手验证，本 skill 管 L3 重档（隔离纪律/结构化比选/3 轮收敛熔断/决策记录） |
 | 4 | `scripts/verify-customizations.sh` | 定制断言脚本：grep 校验各 hook 行与关键表存在，合并后必跑 | 自有（tony evals 思想最小版） | ✅ 已实施（v7.0.2-hcj.2） |
 | 5 | `skills/task-sizing/SKILL.md` | L1/L2/L3 任务规模定级（L1 直接做、L2 一句话方案、仅 L3 进全流程并产出计划文件；拿不准升一级，中途升级立即执行） | 自有核心规则 1（与 L2 #8 brainstorming 规模门配套） | ✅ 已实施（v7.0.2-hcj.6） |
+| 6 | `skills/ui-reconstruction-verify/SKILL.md` | UI 还原视觉验证闸门（verification-before-completion 的 UI 场景执行形态）：实现截图×设计稿并排比对出差异清单，修一轮再验、两轮未收敛即停；差异分结构性/装饰性（装饰性≤3 项可豁免）、第 2 轮起只截差异区域、轮内禁改清单外、单轮截图数≤区域数+1；未修差异逐项列明位置+设计稿值 vs 实现值+原因交用户裁决；无截图能力显式声明未做视觉验证 | figma UI 还原纪律（2026-12-14 团队讨论定案，验证段独立成 skill） | ✅ 已实施（2026-12-14 批次 7；落地当日漏登记，12-15 补记） |
 
 ## L2 薄改（每处 ≤3 行 hook）
 
@@ -77,3 +78,5 @@ tony/skills 的依赖升级类（ruff/terraform/package-updater，非 Maven 体�
 - 2026-12-06 批次 5（`v7.0.2-hcj.7`）：验收场景前置（#9，跨 writing-plans/task-sizing/test-scoping）、修复三态判据与场景范围契约（#10）、SDD 主会话纪律（#11）落地；断言 29→35 项；顺带修复断言脚本潜伏 bug（FAIL 行多字节变量解析，bash 3.2）。来源：2026-12-06 技术雷达（Spec Kit 1.0/OpenSpec 2.0/GSD 归档转社区），借思想不借框架。**16 个定制点：14 落地 + 2 取消**
 - 2026-12-10 批次 6（`v7.0.2-hcj.8`）：测试纪律减量（L1 #1 修订）——S1 判据由「Service 业务方法（分支/计算/状态流转/异常路径）」收窄为高风险语义（资损/安全/状态一致性、非平凡算法、解析与对外契约、并发/缓存/事务边界、框架扩展点），普通 Service 分支（判空/简单委托）降级 S2；红绿改任务级批量（先写完全部 S1 测试→一次验红→一次实现转绿），取消逐用例微循环，Iron Law 保留；双事实源段落据实修正（test-scoping 与 task-sizing 两处；AGENTS.md/CLAUDE.md 均仅剩指针、无全文）。动机：模型能力上升期测试边际收益集中在高风险语义，仪式性分支测试是纯税——减量不减闸。断言 35→37 项
 - 2026-12-10 分发通道切换：Claude Code 卸载 `superpowers@claude-plugins-official`（6.4.1 官方旧版，hcj.6 切换时漏卸）与 `superpowers@superpowers-dev`（hcj.6 快照，hcj.7/hcj.8 均未刷新），移除 `superpowers-dev` marketplace 注册；skills 统一经 teamai 分发（team-ai-config → `~/.claude/skills` + `~/.zcode/skills`），hcj.8 内容经 `teamai pull` 验证已到两侧。插件市场快照通道退役，此后定制批次无需 marketplace update / plugin update
+- 2026-12-14 批次 7：`ui-reconstruction-verify` skill 落地（9363e91 初版 + e0b67eb 成本护栏 + c618c7c 披露纪律）；经 publish 变换入 team-ai-config（superpowers-ui-reconstruction-verify，5db2d84/cdc7ce8/c3ac32b）并同步规则 #13 qg-figma-ui-reconstruction。**本行 12-15 补登记**（落地当日漏登记；批次 7 未打 tag/未升 plugin 版本，沿 hcj.7/hcj.8 惯例）
+- 2026-12-15 路由表接线：team-ai-config `rules/superpowers-bootstrap.md` 路由表 18→19 行，`superpowers-ui-reconstruction-verify` 排 verification-before-completion 之后（其 UI 还原场景执行形态）；触发链由「规则 #13 单线点名」升级为「bootstrap 路由表 + 规则 #13 + skill 清单描述」三层
