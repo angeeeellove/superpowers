@@ -54,7 +54,7 @@ tony/skills 的依赖升级类（ruff/terraform/package-updater，非 Maven 体�
 ## 双事实源约定
 
 - 分级表：规范文本在 team 仓 `rules/superpowers-bootstrap.md`（每会话注入），`skills/task-sizing/SKILL.md` 三列逐字引用——`scripts/verify-customizations.sh` 文末跨仓核对，发现 team 仓即逐行比对
-- S0/S1/S2：以 fork skill 为准，各工具手写指令文件只留指针（S1 旧版措辞的漂移待另批清理）
+- S0/S1/S2：以 fork skill 为准；CLAUDE.md 只留指针，`~/.zcode`/`~/.codex` 的 AGENTS.md 留浓缩全文（S1/S2 判据与 fork skill 收窄版同步，改判据时三处一起改）
 - 上移的 #7、#11：只存启动规则，fork 不留
 
 ## 安装指向说明
@@ -70,6 +70,8 @@ tony/skills 的依赖升级类（ruff/terraform/package-updater，非 Maven 体�
 3. 冲突对照本表逐条解决 → 跑 `scripts/verify-customizations.sh`（v7.1.0 基座起内含上游体积与目录规范测试；另把可离线运行的上游测试跑一遍，结果如实记录）
 4. `plugin.json`/`marketplace.json` 版本号 = 官方新版 + `-hcj.N` 后缀；打 tag `v<官方版>-hcj.N` 推送
 5. CLAUDE.md / ZCode AGENTS.md 版本注记随动
+
+注意：`executing-plans`（19928 字节）与 `subagent-driven-development`（19980 字节）已贴近 20000 上限且无定制余量——对这两个执行器的新定制一律上移团队启动规则，不再进官方文件。
 
 ## 更新记录
 
@@ -88,3 +90,4 @@ tony/skills 的依赖升级类（ruff/terraform/package-updater，非 Maven 体�
 - 2026-12-15 路由表接线：team-ai-config `rules/superpowers-bootstrap.md` 路由表 18→19 行，`superpowers-ui-reconstruction-verify` 排 verification-before-completion 之后（其 UI 还原场景执行形态）；触发链由「规则 #13 单线点名」升级为「bootstrap 路由表 + 规则 #13 + skill 清单描述」三层
 - 2026-12-16 勘误与补齐：核实远程 tag 实际至 v7.0.2-hcj.8（hcj.7/hcj.8 均已打 tag 升号，此前「hcj.7 起未打 tag」系本地 tag 未 fetch 的误判）；批次 7 补版本标识 7.0.2-hcj.9（marketplace.json + plugin.json）与 tag v7.0.2-hcj.9，惯例恢复连续
 - 2026-12-16 hcj.1（`v7.1.0-hcj.1`，基座升到上游 v7.1.0）：合并上游（冲突 3 处：两处清单版本号取 `7.1.0-hcj.1`，`executing-plans` 取上游一侧）；#8 规模门改写（L2 贴出改动等确认，仅 L3 进全流程）；#5 task-sizing 改为「一条消息贴得下」判级（要改的行不超过 200 行，用户在 50/100/200 三档里选定）并补数法与无人值守出口；#9 增设计划尾部「验收核对」节（接上游 v7.1.0 计划收尾节机制）；#7 开工先盘点、#11 主会话只派发因官方文件体积上限上移团队启动规则。簿记修正：ui-reconstruction-verify（批次 7）此前未计入，总数由 16 修正为 **17 点：13 落地 + 2 取消 + 2 上移 L0**。断言脚本改版（负向断言、接入上游结构测试、跨仓核对）。明示偏离：writing-skills 铁律要求的行为测试本批未做（子代理带现有全局指令，做不出干净对照），改为上线一周后抽样「L1 型任务入口加载了几个流程 skill」并记入本表
+- 2026-12-16 hcj.1 次要清理（终审遗留 7 项）：计划/设计文档勘误（场景 5 标记口径实为官方 9 处、Task 1 Step 4 未提交保护实际在 finishing-a-development-branch 约 229 行、writing-plans 计划尾部两段记为约束例外）；task-sizing 数法句写明 200 的三处落点与两处同步、无人值守补「认不出按有人在场」；启动规则 L1 格加载触发改「真要写测试」（消同格自相矛盾）并同步补无人值守判据；disciplined-commit 双事实源去「ZCode 无 superpowers」旧说法；`~/.zcode`/`~/.codex` AGENTS.md 的 S1/S2 浓缩判据统一为 hcj.8 收窄版（codex 口诀同步改，CLAUDE.md 指针句改「高风险语义必测」）；同步合并流程补两执行器体积余量注记。仍挂账：上线一周后行为抽样、手写指令文件其余重复规则 9 条、dotfiles 提交待批
