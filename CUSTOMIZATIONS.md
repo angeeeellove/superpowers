@@ -2,7 +2,7 @@
 
 > 本文件是 fork 定制线的唯一登记入口：每个定制点的位置、内容摘要、来源与状态。
 > 纪律：每次官方同步合并前后各过一遍本表；合并后运行 `scripts/verify-customizations.sh` 断言全过才算交付。
-> 分支：`feature/v7.0.2-hcj`（基于官方 v7.0.2）｜基线 tag：`v7.0.2-hcj.0`｜定制 tag：`v7.0.2-hcj.N` 递进
+> 分支：`feature/v7.0.2-hcj`（基于官方 v7.0.2 起线，2026-12-16 同步至 v7.1.0）｜基线 tag：`v7.0.2-hcj.0`｜定制 tag：`v<官方版>-hcj.N`，编号随基座重新起算（v7.0.2-hcj.N → v7.1.0-hcj.N）
 
 ## 设计原则
 
@@ -19,7 +19,7 @@
 | 2 | `skills/disciplined-commit/SKILL.md` | 原子提交纪律：`type:中文描述` 规范、提交前安全检查（无调试残留/硬编码密钥） | tony/skills `commit` × 自有提交规范 | ✅ 已实施（v7.0.2-hcj.4） |
 | 3 | `skills/spike/SKILL.md` | worktree 中无提交技术验证 / 策略比选 / 多轮收敛 | tony/skills `spike` | ✅（v7.0.2-hcj.5）：与官方 brainstorming 轻量 spike 分工——官方管会话内随手验证，本 skill 管 L3 重档（隔离纪律/结构化比选/3 轮收敛熔断/决策记录） |
 | 4 | `scripts/verify-customizations.sh` | 定制断言脚本：grep 校验各 hook 行与关键表存在，合并后必跑 | 自有（tony evals 思想最小版） | ✅ 已实施（v7.0.2-hcj.2） |
-| 5 | `skills/task-sizing/SKILL.md` | L1/L2/L3 任务规模定级（L1 直接做、L2 一句话方案、仅 L3 进全流程并产出计划文件；拿不准升一级，中途升级立即执行） | 自有核心规则 1（与 L2 #8 brainstorming 规模门配套） | ✅ 已实施（v7.0.2-hcj.6） |
+| 5 | `skills/task-sizing/SKILL.md` | L1/L2/L3 任务规模分级细则：分级表三列逐字同团队启动规则（L1 直接做；L2 一条消息贴得下＝要改的行不超过 200 行，贴出改动等确认；仅 L3 进全流程并产出计划文件）、数法、无人值守出口、判例与借口对照、验收场景前置 | 自有核心规则 1（与 L2 #8 brainstorming 规模门配套；规范表 2026-12-16 起以 team 仓 `rules/superpowers-bootstrap.md` 为准） | ✅ 已实施（v7.0.2-hcj.6）；hcj.1（7.1.0 基座）改写 |
 | 6 | `skills/ui-reconstruction-verify/SKILL.md` | UI 还原视觉验证闸门（verification-before-completion 的 UI 场景执行形态）：实现截图×设计稿并排比对出差异清单，修一轮再验、两轮未收敛即停；差异分结构性/装饰性（装饰性≤3 项可豁免）、第 2 轮起只截差异区域、轮内禁改清单外、单轮截图数≤区域数+1；未修差异逐项列明位置+设计稿值 vs 实现值+原因交用户裁决；无截图能力显式声明未做视觉验证 | figma UI 还原纪律（2026-12-14 团队讨论定案，验证段独立成 skill） | ✅ 已实施（2026-12-14 批次 7；落地当日漏登记，12-15 补记） |
 
 ## L2 薄改（每处 ≤3 行 hook）
@@ -32,15 +32,20 @@
 | 4 | `skills/receiving-code-review/SKILL.md` | 反馈甄别：先辨人/机器、是否有效发现，有效发现转原子提交 | tony `respond` | ✅（v7.0.2-hcj.4）：Feedback Triage 节内嵌，有效发现链到 disciplined-commit |
 | 5 | `skills/subagent-driven-development/SKILL.md` | model 档位必填（机械=轻量档，终审与架构=最强档）；fix→re-review ≤2 轮熔断；briefing 必含精确接口签名；终审 subagent 不省 | 自有成本纪律（措辞去环境化） | ⛔ 取消（批次 3 复核）：官方原生覆盖第 1/3/4 项（Model Selection 强制显式档位、brief 必含接口签名、final review 强制最强档）；第 2 项熔断由官方 5 轮上限+cap 裁决机制结构性覆盖，硬改轮次数与 `references/fix-loop.md` 内部机制冲突，冲突面大于收益；熔断后去向由「升级人工」换为官方「cap 后 controller 裁决+final review 复核 parked 项」 |
 | 6 | `skills/dispatching-parallel-agents/SKILL.md` | 并行度上限 3；文件互斥才并行，有共享文件/接口耦合降级串行 | 自有成本纪律 | ✅（v7.0.2-hcj.4）：Parallelism Cap 节内嵌 |
-| 7 | `skills/executing-plans/SKILL.md` | 开头加态势盘点：当前分支/worktree/相关工单/项目约定 | tony `situate` | ✅（v7.0.2-hcj.4）：Situate 段落入 Setup，盘点结论入 ledger（分支/worktree 官方已有，hook 补工单关联+项目约定） |
-| 8 | `skills/brainstorming/SKILL.md` | 顶部规模分级门：L1 直接做、L2 一句话方案、仅 L3 进全流程且仅 L3 产出计划文件 | 自有核心规则 1 | ✅（v7.0.2-hcj.6）：Task Sizing Step 0 闸门内嵌，分级表由 L1 `task-sizing` skill 承载（brainstorming 为官方最高频改动文件，严格薄改） |
-| 9 | `skills/writing-plans/SKILL.md` + `task-sizing` + `test-scoping` | L3 验收场景前置：计划头强制 Acceptance Scenarios（WHEN/THEN），S1 测试从场景导出 | Spec Kit/OpenSpec 思想（2026-12 技术雷达） | ✅（v7.0.2-hcj.7） |
+| 7 | `skills/executing-plans/SKILL.md` | 开头加态势盘点：当前分支/worktree/相关工单/项目约定 | tony `situate` | ⬆ 上移 L0（hcj.1）：上游 v7.1.0 该文件已到 19928 字节，放不下钩子；合并取上游一侧，规则正文迁入团队启动规则「执行计划的补充约定·开工先盘点」。历史：v7.0.2-hcj.4 落地为 Situate 段 |
+| 8 | `skills/brainstorming/SKILL.md` | 顶部规模分级门：L1 离开直接做、L2 贴出改动等确认、仅 L3 进全流程且仅 L3 产出计划文件 | 自有核心规则 1 | ✅（v7.0.2-hcj.6）；hcj.1 改写：L2 对齐上游 v7.1.0「a change you showed whole」路径（分级表见 L1 `task-sizing`） |
+| 9 | `skills/writing-plans/SKILL.md` + `task-sizing` + `test-scoping` | L3 验收场景前置：计划头强制 Acceptance Scenarios（WHEN/THEN），S1 测试从场景导出；计划尾部 `## 验收核对` 节：每个场景一条带 `Expected:` 的检查（接上游 v7.1.0 计划收尾节机制） | Spec Kit/OpenSpec 思想（2026-12 技术雷达） | ✅（v7.0.2-hcj.7）；hcj.1 扩计划尾部验收核对 |
 | 10 | `skills/verification-before-completion/SKILL.md` | Fix Verdict 三态判据（verified/partial/failed，只有 verified 允许声称修好）+ 场景清单即范围契约（未验证场景显式披露） | Spec Kit converge/bug 三态（2026-12 技术雷达） | ✅（v7.0.2-hcj.7） |
-| 11 | `skills/subagent-driven-development/SKILL.md` | Dispatch-only：controller 只派发/评审/裁决，主会话不写实现代码 | GSD 上下文隔离思想（2026-12 技术雷达） | ✅（v7.0.2-hcj.7） |
+| 11 | `skills/subagent-driven-development/SKILL.md` | Dispatch-only：controller 只派发/评审/裁决，主会话不写实现代码 | GSD 上下文隔离思想（2026-12 技术雷达） | ⬆ 上移 L0（hcj.1）：官方文件超 20000 字节上限，钩子删除、文件恢复上游原文；规则正文迁入团队启动规则「执行计划的补充约定·主会话只派发」。历史：v7.0.2-hcj.7 落地 |
 
 ## 留守 L0（不进 fork）
 
-主会话 token 纪律、变更与验证最小化、/clear 会话治理、文档治理体系——跨所有活动生效，不绑 skill 触发点，ZCode AGENTS.md 与 Claude CLAUDE.md 各自保留全文。
+规范文本只在团队启动规则（team 仓 `rules/superpowers-bootstrap.md`，teamai 每会话注入，Claude Code / ZCode / Codex 共用），fork 不留副本：
+
+- L1/L2/L3 分级表（含数法、无人值守会话的出口）——fork `skills/task-sizing/SKILL.md` 逐字引用
+- 执行计划的补充约定：主会话只派发（原 L2 #11）、开工先盘点（原 L2 #7）、主干保护——上游 v7.1.0 只在 main/master 上拦截，本团队后端仓主干 develop 同样视同主干
+
+另有主会话 token 纪律、变更与验证最小化、/clear 会话治理、文档治理体系——跨所有活动生效、不绑 skill 触发点，ZCode AGENTS.md 与 Claude CLAUDE.md 各自保留。
 
 ## 不移植清单（防膨胀）
 
@@ -48,8 +53,9 @@ tony/skills 的依赖升级类（ruff/terraform/package-updater，非 Maven 体�
 
 ## 双事实源约定
 
-- S0/S1/S2 等下沉内容：**fork skill 与 ZCode AGENTS.md 各存全文**，改一处必过另一处（ZCode 无 superpowers，必须独立成立）
-- 全部 L2 落地后，Claude CLAUDE.md 对应条目收缩为一句指针（沿用文件内「已由 X 内置」注记模式）
+- 分级表：规范文本在 team 仓 `rules/superpowers-bootstrap.md`（每会话注入），`skills/task-sizing/SKILL.md` 三列逐字引用——`scripts/verify-customizations.sh` 文末跨仓核对，发现 team 仓即逐行比对
+- S0/S1/S2：以 fork skill 为准，各工具手写指令文件只留指针（S1 旧版措辞的漂移待另批清理）
+- 上移的 #7、#11：只存启动规则，fork 不留
 
 ## 安装指向说明
 
@@ -61,7 +67,7 @@ tony/skills 的依赖升级类（ruff/terraform/package-updater，非 Maven 体�
 
 1. `git checkout main && git pull upstream main && git push origin main`
 2. `git checkout feature/v7.0.2-hcj && git merge main`（merge 不 rebase；`rerere.enabled=true`）
-3. 冲突对照本表逐条解决 → 跑 `scripts/verify-customizations.sh`
+3. 冲突对照本表逐条解决 → 跑 `scripts/verify-customizations.sh`（v7.1.0 基座起内含上游体积与目录规范测试；另把可离线运行的上游测试跑一遍，结果如实记录）
 4. `plugin.json`/`marketplace.json` 版本号 = 官方新版 + `-hcj.N` 后缀；打 tag `v<官方版>-hcj.N` 推送
 5. CLAUDE.md / ZCode AGENTS.md 版本注记随动
 
@@ -81,3 +87,4 @@ tony/skills 的依赖升级类（ruff/terraform/package-updater，非 Maven 体�
 - 2026-12-14 批次 7：`ui-reconstruction-verify` skill 落地（9363e91 初版 + e0b67eb 成本护栏 + c618c7c 披露纪律）；经 publish 变换入 team-ai-config（superpowers-ui-reconstruction-verify，5db2d84/cdc7ce8/c3ac32b）并同步规则 #13 qg-figma-ui-reconstruction。**本行 12-15 补登记**（落地当日漏登记；批次 7 落地时漏打 tag/漏升 plugin 版本——hcj.7/hcj.8 均已照惯例执行，本批次为唯一断点，12-16 已补 tag v7.0.2-hcj.9）
 - 2026-12-15 路由表接线：team-ai-config `rules/superpowers-bootstrap.md` 路由表 18→19 行，`superpowers-ui-reconstruction-verify` 排 verification-before-completion 之后（其 UI 还原场景执行形态）；触发链由「规则 #13 单线点名」升级为「bootstrap 路由表 + 规则 #13 + skill 清单描述」三层
 - 2026-12-16 勘误与补齐：核实远程 tag 实际至 v7.0.2-hcj.8（hcj.7/hcj.8 均已打 tag 升号，此前「hcj.7 起未打 tag」系本地 tag 未 fetch 的误判）；批次 7 补版本标识 7.0.2-hcj.9（marketplace.json + plugin.json）与 tag v7.0.2-hcj.9，惯例恢复连续
+- 2026-12-16 hcj.1（`v7.1.0-hcj.1`，基座升到上游 v7.1.0）：合并上游（冲突 3 处：两处清单版本号取 `7.1.0-hcj.1`，`executing-plans` 取上游一侧）；#8 规模门改写（L2 贴出改动等确认，仅 L3 进全流程）；#5 task-sizing 改为「一条消息贴得下」判级（要改的行不超过 200 行，用户在 50/100/200 三档里选定）并补数法与无人值守出口；#9 增设计划尾部「验收核对」节（接上游 v7.1.0 计划收尾节机制）；#7 开工先盘点、#11 主会话只派发因官方文件体积上限上移团队启动规则。簿记修正：ui-reconstruction-verify（批次 7）此前未计入，总数由 16 修正为 **17 点：13 落地 + 2 取消 + 2 上移 L0**。断言脚本改版（负向断言、接入上游结构测试、跨仓核对）。明示偏离：writing-skills 铁律要求的行为测试本批未做（子代理带现有全局指令，做不出干净对照），改为上线一周后抽样「L1 型任务入口加载了几个流程 skill」并记入本表
