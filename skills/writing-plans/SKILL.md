@@ -69,6 +69,8 @@ argues from the spec, so the spec travels with it; executors read both]
 
 **Acceptance Scenarios:** [hcj custom — WHEN/THEN 验收场景清单，从 spec 逐条提取，每场景一行；每个 S1 任务至少映射一个场景，verification 以场景清单为范围契约]
 
+**Plan tail (hcj custom):** after the last task, add a `## 验收核对` section — one check per acceptance scenario: the scenario's id, the command or step, and an `Expected:` line. Executors run these as the plan's closing sections before the final review (upstream v7.1.0), so a scenario without a check there is a scenario nobody verifies. Keep each task's own text inside that task: the first plan-level heading after a task ends its brief.
+
 ## Global Constraints
 
 [The spec's project-wide requirements — version floors, dependency limits,
