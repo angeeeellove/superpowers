@@ -16,7 +16,7 @@ hundred decisions they never mention the way they would have made them.
 
 ## Step 0 — Task Sizing (hcj custom, mandatory)
 
-Before anything else, size the task — the team's bootstrap table, or **superpowers:task-sizing** for the detail. **L1 → leave this skill**: do it, and say what you did. **L2 → a change you can show whole** (a new standalone file counts whole): show the change, say why this way, and ask for their yes (see below) — no design doc, no plan. **Only L3 continues from here** through approaches, the design doc, and `superpowers:writing-plans`, and only L3 produces a plan file. Unsure → size up one level; escalate immediately if it grows mid-work.
+Before anything else, size the task — the team's bootstrap table, or **superpowers:task-sizing** for the detail. **L1/L2 → leave this skill**: build directly (L2 shows the diff afterwards). **L3 → 轻量档**: clarify, confirm intent in one line (改什么/影响面/怎么验证), build on their yes — no design doc. **L4 → 常规档** and **L5 → 完整档**: continue from here through approaches, the design doc, and `superpowers:writing-plans`; only L4 and above produce a plan file. Unsure → size up one level; escalate immediately if it grows mid-work.
 
 ## First: What Do You Actually Know?
 

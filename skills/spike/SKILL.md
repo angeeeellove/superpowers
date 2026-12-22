@@ -1,6 +1,6 @@
 ---
 name: spike
-description: Use when a design decision needs evidence before commitment - isolated throwaway experiments in a worktree, structured strategy comparison, and convergence to a decision record. 技术验证与策略比选，L3 设计取舍的前置环节。
+description: Use when a design decision needs evidence before commitment - isolated throwaway experiments in a worktree, structured strategy comparison, and convergence to a decision record. 技术验证与策略比选，L4 设计取舍的前置环节。
 ---
 
 # 技术验证与策略比选（Spike）
@@ -9,7 +9,7 @@ description: Use when a design decision needs evidence before commitment - isola
 
 Spike 是为回答**具体问题**而写的抛弃式代码——产出是结论，不是代码。
 
-官方 `superpowers:brainstorming` 已有「Spike to feel things out」的轻量形态（会话中随手验证、结论带回对话）。本 skill 管**重一档**的场景：L3 设计取舍需要证据支撑时，补上官方轻量形态没有的三样——**隔离纪律、结构化比选、收敛熔断**。被 brainstorming 引用执行，结论回填 brainstorming 或 `superpowers:writing-plans`。
+官方 `superpowers:brainstorming` 已有「Spike to feel things out」的轻量形态（会话中随手验证、结论带回对话）。本 skill 管**重一档**的场景：L4 设计取舍需要证据支撑时，补上官方轻量形态没有的三样——**隔离纪律、结构化比选、收敛熔断**。被 brainstorming 引用执行，结论回填 brainstorming 或 `superpowers:writing-plans`。
 
 ## 流程
 
