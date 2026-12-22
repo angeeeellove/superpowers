@@ -17,9 +17,9 @@
 |---|---|---|---|---|
 | 1 | `skills/test-scoping/SKILL.md` | S0/S1/S2 测试必要性分级表（Java 企业栈特化：S0 纯 POJO/MapStruct/常量/枚举禁测；S1 高风险语义必测——资损/安全/状态一致性、非平凡算法、解析与对外契约、并发/缓存/事务边界、框架扩展点（hcj.8 由「Service 分支」收窄）；S2 普通 Service 分支默认不测；任务级红绿批量执行（hcj.8）；优先 Mockito 纯 Mock） | 自有 CLAUDE.md 测试铁律（全文下沉） | ✅ 已实施（v7.0.2-hcj.2；hcj.8 减量修订） |
 | 2 | `skills/disciplined-commit/SKILL.md` | 原子提交纪律：`type:中文描述` 规范、提交前安全检查（无调试残留/硬编码密钥） | tony/skills `commit` × 自有提交规范 | ✅ 已实施（v7.0.2-hcj.4） |
-| 3 | `skills/spike/SKILL.md` | worktree 中无提交技术验证 / 策略比选 / 多轮收敛 | tony/skills `spike` | ✅（v7.0.2-hcj.5）：与官方 brainstorming 轻量 spike 分工——官方管会话内随手验证，本 skill 管 L3 重档（隔离纪律/结构化比选/3 轮收敛熔断/决策记录） |
+| 3 | `skills/spike/SKILL.md` | worktree 中无提交技术验证 / 策略比选 / 多轮收敛 | tony/skills `spike` | ✅（v7.0.2-hcj.5）：与官方 brainstorming 轻量 spike 分工——官方管会话内随手验证，本 skill 管 L4 重档（hcj.2 档位重排：隔离纪律/结构化比选/3 轮收敛熔断/决策记录） |
 | 4 | `scripts/verify-customizations.sh` | 定制断言脚本：grep 校验各 hook 行与关键表存在，合并后必跑 | 自有（tony evals 思想最小版） | ✅ 已实施（v7.0.2-hcj.2） |
-| 5 | `skills/task-sizing/SKILL.md` | L1/L2/L3 任务规模分级细则：分级表三列逐字同团队启动规则（L1 直接做；L2 一条消息贴得下＝要改的行不超过 200 行，贴出改动等确认；仅 L3 进全流程并产出计划文件）、数法、无人值守出口、判例与借口对照、验收场景前置 | 自有核心规则 1（与 L2 #8 brainstorming 规模门配套；规范表 2026-12-16 起以 team 仓 `rules/superpowers-bootstrap.md` 为准） | ✅ 已实施（v7.0.2-hcj.6）；hcj.1（7.1.0 基座）改写 |
+| 5 | `skills/task-sizing/SKILL.md` | L1~L5 任务规模分级细则：分级表三列逐字同团队启动规则（判级三问定级：风险与取舍，行数不参与判级；L2 先做后审、L3 意图确认一句话、仅 L4 及以上产出计划文件）、护栏与数法、无人值守出口、判例与借口对照、验收场景前置 | 自有核心规则 1（与 L2 #8 brainstorming 规模门配套；规范表 2026-12-16 起以 team 仓 `rules/superpowers-bootstrap.md` 为准） | ✅ 已实施（v7.0.2-hcj.6）；hcj.1（7.1.0 基座）改写；hcj.2 五档化全文改写 |
 | 6 | `skills/ui-reconstruction-verify/SKILL.md` | UI 还原视觉验证闸门（verification-before-completion 的 UI 场景执行形态）：实现截图×设计稿并排比对出差异清单，修一轮再验、两轮未收敛即停；差异分结构性/装饰性（装饰性≤3 项可豁免）、第 2 轮起只截差异区域、轮内禁改清单外、单轮截图数≤区域数+1；未修差异逐项列明位置+设计稿值 vs 实现值+原因交用户裁决；无截图能力显式声明未做视觉验证 | figma UI 还原纪律（2026-12-14 团队讨论定案，验证段独立成 skill） | ✅ 已实施（2026-12-14 批次 7；落地当日漏登记，12-15 补记） |
 
 ## L2 薄改（每处 ≤3 行 hook）
@@ -34,7 +34,7 @@
 | 6 | `skills/dispatching-parallel-agents/SKILL.md` | 并行度上限 3；文件互斥才并行，有共享文件/接口耦合降级串行 | 自有成本纪律 | ✅（v7.0.2-hcj.4）：Parallelism Cap 节内嵌 |
 | 7 | `skills/executing-plans/SKILL.md` | 开头加态势盘点：当前分支/worktree/相关工单/项目约定 | tony `situate` | ⬆ 上移 L0（hcj.1）：上游 v7.1.0 该文件已到 19928 字节，放不下钩子；合并取上游一侧，规则正文迁入团队启动规则「执行计划的补充约定·开工先盘点」。历史：v7.0.2-hcj.4 落地为 Situate 段 |
 | 8 | `skills/brainstorming/SKILL.md` | 顶部规模分级门：L1 离开直接做、L2 贴出改动等确认、仅 L3 进全流程且仅 L3 产出计划文件 | 自有核心规则 1 | ✅（v7.0.2-hcj.6）；hcj.1 改写：L2 对齐上游 v7.1.0「a change you showed whole」路径（分级表见 L1 `task-sizing`） |
-| 9 | `skills/writing-plans/SKILL.md` + `task-sizing` + `test-scoping` | L3 验收场景前置：计划头强制 Acceptance Scenarios（WHEN/THEN），S1 测试从场景导出；计划尾部 `## 验收核对` 节：每个场景一条带 `Expected:` 的检查（接上游 v7.1.0 计划收尾节机制） | Spec Kit/OpenSpec 思想（2026-12 技术雷达） | ✅（v7.0.2-hcj.7）；hcj.1 扩计划尾部验收核对 |
+| 9 | `skills/writing-plans/SKILL.md` + `task-sizing` + `test-scoping` | L4 及以上验收场景前置：计划头强制 Acceptance Scenarios（WHEN/THEN），S1 测试从场景导出；计划尾部 `## 验收核对` 节：每个场景一条带 `Expected:` 的检查（接上游 v7.1.0 计划收尾节机制） | Spec Kit/OpenSpec 思想（2026-12 技术雷达） | ✅（v7.0.2-hcj.7）；hcj.1 扩计划尾部验收核对；hcj.2 档位引用随五档重排 |
 | 10 | `skills/verification-before-completion/SKILL.md` | Fix Verdict 三态判据（verified/partial/failed，只有 verified 允许声称修好）+ 场景清单即范围契约（未验证场景显式披露） | Spec Kit converge/bug 三态（2026-12 技术雷达） | ✅（v7.0.2-hcj.7） |
 | 11 | `skills/subagent-driven-development/SKILL.md` | Dispatch-only：controller 只派发/评审/裁决，主会话不写实现代码 | GSD 上下文隔离思想（2026-12 技术雷达） | ⬆ 上移 L0（hcj.1）：官方文件超 20000 字节上限，钩子删除、文件恢复上游原文；规则正文迁入团队启动规则「执行计划的补充约定·主会话只派发」。历史：v7.0.2-hcj.7 落地 |
 
@@ -42,7 +42,7 @@
 
 规范文本只在团队启动规则（team 仓 `rules/superpowers-bootstrap.md`，teamai 每会话注入，Claude Code / ZCode / Codex 共用），fork 不留副本：
 
-- L1/L2/L3 分级表（含数法、无人值守会话的出口）——fork `skills/task-sizing/SKILL.md` 逐字引用
+- L1~L5 五档分级表（含护栏数法、无人值守出口）——fork `skills/task-sizing/SKILL.md` 逐字引用
 - 执行计划的补充约定：主会话只派发（原 L2 #11）、开工先盘点（原 L2 #7）、主干保护——上游 v7.1.0 只在 main/master 上拦截，本团队后端仓主干 develop 同样视同主干
 
 另有主会话 token 纪律、变更与验证最小化、/clear 会话治理、文档治理体系——跨所有活动生效、不绑 skill 触发点，ZCode AGENTS.md 与 Claude CLAUDE.md 各自保留。
@@ -91,3 +91,4 @@ tony/skills 的依赖升级类（ruff/terraform/package-updater，非 Maven 体�
 - 2026-12-16 勘误与补齐：核实远程 tag 实际至 v7.0.2-hcj.8（hcj.7/hcj.8 均已打 tag 升号，此前「hcj.7 起未打 tag」系本地 tag 未 fetch 的误判）；批次 7 补版本标识 7.0.2-hcj.9（marketplace.json + plugin.json）与 tag v7.0.2-hcj.9，惯例恢复连续
 - 2026-12-16 hcj.1（`v7.1.0-hcj.1`，基座升到上游 v7.1.0）：合并上游（冲突 3 处：两处清单版本号取 `7.1.0-hcj.1`，`executing-plans` 取上游一侧）；#8 规模门改写（L2 贴出改动等确认，仅 L3 进全流程）；#5 task-sizing 改为「一条消息贴得下」判级（要改的行不超过 200 行，用户在 50/100/200 三档里选定）并补数法与无人值守出口；#9 增设计划尾部「验收核对」节（接上游 v7.1.0 计划收尾节机制）；#7 开工先盘点、#11 主会话只派发因官方文件体积上限上移团队启动规则。簿记修正：ui-reconstruction-verify（批次 7）此前未计入，总数由 16 修正为 **17 点：13 落地 + 2 取消 + 2 上移 L0**。断言脚本改版（负向断言、接入上游结构测试、跨仓核对）。明示偏离：writing-skills 铁律要求的行为测试本批未做（子代理带现有全局指令，做不出干净对照），改为上线一周后抽样「L1 型任务入口加载了几个流程 skill」并记入本表
 - 2026-12-16 hcj.1 次要清理（终审遗留 7 项）：计划/设计文档勘误（场景 5 标记口径实为官方 9 处、Task 1 Step 4 未提交保护实际在 finishing-a-development-branch 约 229 行、writing-plans 计划尾部两段记为约束例外）；task-sizing 数法句写明 200 的三处落点与两处同步、无人值守补「认不出按有人在场」；启动规则 L1 格加载触发改「真要写测试」（消同格自相矛盾）并同步补无人值守判据；disciplined-commit 双事实源去「ZCode 无 superpowers」旧说法；`~/.zcode`/`~/.codex` AGENTS.md 的 S1/S2 浓缩判据统一为 hcj.8 收窄版（codex 口诀同步改，CLAUDE.md 指针句改「高风险语义必测」）；同步合并流程补两执行器体积余量注记。仍挂账：上线一周后行为抽样、手写指令文件其余重复规则 9 条、dotfiles 提交待批
+- 2026-12-22 批次 8（`v7.1.0-hcj.2`）：五档任务分级改造——分级表三级→五档（L1 琐碎/L2 快速/L3 常规/L4 复杂/L5 项目级），判级轴由行数改为判级三问（①碰高风险面→至少 L4 ②有设计取舍→至少 L4 ③纯新增→L2/改既有低风险→L3），行数退出判级、仅作 L2 护栏（diff 超 300 行升 L3 不回滚）；五档=同一条工作流渐进子集（L1⊂L2⊂L3⊂L4⊂L5），确认物随档渐进（L2 事后 diff、L3 意图一句话、L4 短设计文档、L5 完整设计+独立复审）；终审一律 subagent 分两档（L1/L2 轻量档、L3~L5 最强档），fork 规则文本零具体型号（环境中立，absent GLM- 断言钉死），档位→型号由成员本机选定一次持久沿用；test-scoping 对外契约判据收窄（纯新增字段/可选参数默认 S2，涉金额/权限/状态仍 S1）+任务档×测试档联动映射（L1→S0、L2→S2、L3→S2 默认+bug 失败测试先行、L4/L5→S1 判级三问同源保证）；brainstorming Step 0 五档门；spike 两处 L3→L4。**明示偏离**：brainstorming 相对 hcj.1 仅确认物形态变化（意图一句话取代 show-whole），L3 仍在门内。动机=治理中心 TeamAI 反馈「小需求流程重」（人工半小时、流程一小时）。断言 37→57 条全绿（含跨仓 ROWS 五行双仓与环境中立守卫）。设计文档 v1.5 与实施计划在 `docs/superpowers/`。**行为抽样义务（接 hcj.1 挂账）**：上线一周后抽样 3~5 个小需求任务，记录定级准确性与流程开销变化，结果记入本表
