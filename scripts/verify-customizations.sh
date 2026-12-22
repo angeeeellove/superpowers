@@ -85,10 +85,16 @@ check skills/task-sizing/SKILL.md '拿不准按上一级走'   '分级：升级�
 check skills/task-sizing/SKILL.md '超过 300 行'        '分级：L2 体积护栏（hcj.2）'
 check skills/task-sizing/SKILL.md '无人值守会话'       '分级：无人值守出口'
 check skills/task-sizing/SKILL.md '意图确认一句话'     '分级：L3 头脑风暴轻量档（hcj.2）'
-check skills/task-sizing/SKILL.md '敏感配置'           '分级：判例·敏感配置升档（hcj.2）'
+check skills/task-sizing/SKILL.md '敏感配置的管理端 CRUD' '分级：判例·敏感配置升档（hcj.2，终审修复换节内独有锚点）'
 absent  skills/task-sizing/SKILL.md '不超过 200 行'    '分级：行数判级已废除（hcj.2）'
-absent  skills/task-sizing/SKILL.md '「贴得下」的数法' '分级：旧数法节已改写（hcj.2）'
-absent  skills/task-sizing/SKILL.md 'GLM-'             '环境中立：规则文本无型号（hcj.2）'
+absent  skills/task-sizing/SKILL.md '贴得下'           '分级：旧措辞已清除（hcj.2，终审修复扩为裸词）'
+check skills/task-sizing/SKILL.md '按序定级，行数不参与判级' '分级：判级三问节独有句（终审修复）'
+check skills/task-sizing/SKILL.md 'L1~L3 不等确认'     '分级：无人值守节正文（终审修复）'
+check skills/task-sizing/SKILL.md '行数多所以走高档'   '分级：借口表新行（终审修复）'
+check skills/task-sizing/SKILL.md '拿不准 → 升一级'    '分级：Final Rule 正文（终审修复）'
+for f in skills/task-sizing/SKILL.md skills/brainstorming/SKILL.md skills/test-scoping/SKILL.md skills/spike/SKILL.md; do
+  absent "$f" 'GLM-' "环境中立：$(basename "$(dirname "$f")") 无型号（终审修复扩面）"
+done
 
 # ── hcj.2：brainstorming Step 0 五档规模门 ──
 check skills/brainstorming/SKILL.md 'Task Sizing (hcj custom' 'brainstorming：Step 0 规模门'
@@ -96,6 +102,10 @@ check skills/brainstorming/SKILL.md 'superpowers:task-sizing' 'brainstorming：�
 check skills/brainstorming/SKILL.md '轻量档'                  'brainstorming：L3 轻量档进入（hcj.2）'
 check skills/brainstorming/SKILL.md '常规档'                  'brainstorming：L4 常规档（hcj.2）'
 check skills/brainstorming/SKILL.md '完整档'                  'brainstorming：L5 完整档（hcj.2）'
+check skills/brainstorming/SKILL.md 'L3 → 轻量档'            'brainstorming：L3 配对轻量档（终审修复）'
+check skills/brainstorming/SKILL.md 'L4 → 常规档'            'brainstorming：L4 配对常规档（终审修复）'
+check skills/brainstorming/SKILL.md 'L5 → 完整档'            'brainstorming：L5 配对完整档（终审修复）'
+check skills/brainstorming/SKILL.md 'leave this skill and build directly' 'brainstorming：L3 确认后离开本 skill（终审修复）'
 
 # ── hcj.7：验收场景前置 ──
 check skills/writing-plans/SKILL.md 'Acceptance Scenarios'            '计划：Acceptance Scenarios 节（hcj）'
@@ -111,6 +121,8 @@ check skills/test-scoping/SKILL.md '任务级红绿' '分级：任务级红绿�
 # ── hcj.2：S1 判据收窄 + 任务档联动映射 ──
 check skills/test-scoping/SKILL.md '命中=修改或删除既有契约语义' '测试：S1 对外契约收窄（hcj.2）'
 check skills/test-scoping/SKILL.md '任务档 × 测试档联动映射'     '测试：任务档联动映射节（hcj.2）'
+check skills/test-scoping/SKILL.md '| L2 | S2 |'                '测试：联动映射 L2 行（终审修复）'
+check skills/test-scoping/SKILL.md '| L4/L5 | S1 必测 |'        '测试：联动映射 L4/L5 行（终审修复）'
 
 # ── 上游结构测试（v7.1.0 基座起随本脚本执行）──
 for t in tests/skill-size/test-skill-size.sh tests/skill-layout/test-no-dev-files-in-skills.sh; do
@@ -134,15 +146,16 @@ if [ -f "$TEAM_RULE" ]; then
     check skills/task-sizing/SKILL.md "$row" '跨仓：分级表行（fork task-sizing）'
     check "$TEAM_RULE" "$row" '跨仓：分级表行（team 启动规则）'
   done <<'ROWS'
-| L1 琐碎 | 零行为变化：typo、注释、配置值、纯只读探索 | 直接做，做完说一声做了什么。流程只留：验证收尾 |
+| L1 琐碎 | 零行为变化：typo、注释、配置值、纯只读探索 | 直接做，做完说一声做了什么。流程只留：验证收尾 + 轻量档终审 |
 | L2 快速 | 纯新增、无设计取舍、不碰高风险面的样板活（新表增删改查与管理页、新增字段展示、新增独立接口）；被管对象为敏感配置的除外 | 先做后审：直接做，做完贴完整 diff 供核查，随时可要求回滚；终审走轻量档 subagent；新表 DDL 的部署文档/发布单义务照部署纪律独立生效 |
 | L3 常规 | 改既有行为但低风险、无取舍：bug 修复、文案/交互调整、参数校验增强 | **头脑风暴轻量档**：澄清问题 → 意图确认一句话（改什么/影响面/怎么验证）→ 确认后实现；终审派 subagent；不写设计文档、不写计划文件 |
 | L4 复杂 | 有设计取舍，或碰高风险面（资损/安全/权限/核心状态流转，或删除、修改既有契约语义），或跨模块行为耦合 | **头脑风暴常规档**：澄清 → 短设计文档 → 计划文件 → 先写测试再实现 → 验证；开发流程件在此全量（仅此级及以上产出计划文件） |
 | L5 项目级 | 跨仓长期需求、架构整改、涉及灰度/发布单/多环境协调、外部协调 | 同 L4，设计文档升完整版 + 独立复审，另加治理件前置：验收场景、灰度三问、发布单（`qg-release-doc` skill）、文档归口（治理中心/项目仓 docs）、跨仓同名分支对齐 |
 ROWS
-  for p in '主会话只派发' '开工先盘点' '主干保护' '无人值守会话'; do
+  for p in '主会话只派发' '开工先盘点' '主干保护' '无人值守会话' 'L1~L3 不等确认'; do
     check "$TEAM_RULE" "$p" "跨仓：启动规则「$p」"
   done
+  check "$TEAM_RULE" '超过 300 行' '跨仓：护栏数字（终审修复）'
   absent "$TEAM_RULE" 'GLM-' '环境中立：启动规则无型号（hcj.2）'
 else
   echo "SKIP  跨仓核对（未找到 $TEAM_RULE；设 TEAM_REPO 指向 team 仓可启用）"
