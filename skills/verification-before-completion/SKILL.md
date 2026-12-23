@@ -45,6 +45,10 @@ Run `git diff` and audit it: **no unrelated changes** (every hunk traces to the 
 
 验收场景清单是范围契约（hcj custom）：完成声明前对照场景逐条对账，未验证场景 = 范围缺口，必须显式披露——悄悄砍范围与没做完同罪。
 
+## 涉库冒烟证据（hcj custom）
+
+涉及数据库的改动，完成声明必须携带真库证据（`qg-db-ground-truth` 规则）：SELECT 类 = 测试库真跑结果；写类 = EXPLAIN 通过 + 写 SQL 交付物已经用户手动执行 + 只读回读校验通过。mock 单测通过不算 SQL 层验证，拿不出证据不判完成。
+
 ## Common Failures
 
 | Claim | Requires | Not Sufficient |

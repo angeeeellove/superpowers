@@ -124,6 +124,10 @@ check skills/test-scoping/SKILL.md '任务档 × 测试档联动映射'     '测
 check skills/test-scoping/SKILL.md '| L2 | S2 |'                '测试：联动映射 L2 行（终审修复）'
 check skills/test-scoping/SKILL.md '| L4/L5 | S1 必测 |'        '测试：联动映射 L4/L5 行（终审修复）'
 
+# ── hcj.3：涉库真值闸挂钩（规范正文在 team 仓 rules/qg-db-ground-truth.md）──
+check skills/test-scoping/SKILL.md 'SQL 正确性边界'              '测试：SQL 正确性边界行（hcj.3 涉库闸）'
+check skills/verification-before-completion/SKILL.md '涉库冒烟证据' '验证：涉库冒烟证据节（hcj.3 涉库闸）'
+
 # ── 上游结构测试（v7.1.0 基座起随本脚本执行）──
 for t in tests/skill-size/test-skill-size.sh tests/skill-layout/test-no-dev-files-in-skills.sh; do
   if [ -f "$t" ]; then
