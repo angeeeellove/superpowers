@@ -19,14 +19,14 @@ NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST
 
 If you haven't completed Phase 1, you cannot propose fixes.
 
-## Prior-Verdict Exit (hcj custom)
+## Prior-Verdict Exit 已有定案出口 (hcj custom)
 
-The Iron Law demands a root cause — it does not demand redoing an investigation that already happened. When the root cause is already settled (a prior investigation session's documented verdict, a ticket's root-cause conclusion, or the project's decision record), cite it instead of re-running Phase 1–2:
+The Iron Law demands a root cause — it does not demand redoing an investigation that already happened. When the root cause is already settled (a prior investigation session's documented verdict, a ticket's root-cause conclusion, or the project's decision record — it must have a nameable source; your own in-session hunch does not count), cite it instead of re-running Phase 1–2:
 
 1. **Name the verdict and its source** (where it was settled and when).
-2. **Reconcile against current code**: confirm the code path the verdict implicates still matches today's code. If the code changed since the verdict, the verdict is stale — re-open Phase 1.
-3. Phase 3 collapses to confirming the single hypothesis the verdict implies; Phase 4 applies as usual, with one adjustment — the failing test may be written **after** the fix as a regression test, unless the bug touches money/accounting/reward-grant semantics (then failing-test-first stays, per test-scoping S1).
-4. **If the first fix doesn't land, the verdict is stale or incomplete: stop and re-open Phase 1.** The quick exit is for settled bugs, not for trial-and-error.
+2. **Reconcile against current code**: confirm the code path the verdict implicates still matches today's code. If the code changed since the verdict, the verdict is stale or incomplete — re-open Phase 1.
+3. Phase 3 collapses to confirming the single hypothesis the verdict implies; Phase 4 applies as usual, with one adjustment — the failing test may be written after the fix as a regression test, but it must still be proven: run it against the pre-fix code (stash the fix, watch it fail), then against the fix (watch it pass). Anything hitting a test-scoping S1 semantic (money, security, state consistency, concurrency, ...) keeps failing-test-first.
+4. **If the first fix doesn't land, the verdict is stale or incomplete: stop and re-open Phase 1.** The quick exit is for settled bugs, not for trial-and-error; raising back means the full process, including its 3-fix architecture limit.
 
 ## When to Use
 
@@ -183,7 +183,7 @@ You MUST complete each phase before proceeding to the next.
    - Automated test if possible
    - One-off test script if no framework
    - MUST have before fixing
-   - Via the Prior-Verdict Exit: a regression test written after the fix is allowed — except money/accounting/reward-grant semantics (test-first stays)
+   - Via the Prior-Verdict Exit: a regression test written after the fix is allowed — proven red against the pre-fix code first; test-scoping S1 semantics still get the failing test first
    - Use the `superpowers:test-driven-development` skill for writing proper failing tests
 
 2. **Implement Single Fix**
@@ -236,7 +236,7 @@ If you catch yourself thinking:
 - **"One more fix attempt" (when already tried 2+)**
 - **Each fix reveals new problem in different place**
 
-**ALL of these mean: STOP. Return to Phase 1.**
+**ALL of these mean: STOP. Return to Phase 1.** (On the Prior-Verdict Exit, that exit's own rules govern instead: cite the verdict, reconcile with current code, and follow its first-fix-fails rule.)
 
 **If 3+ fixes failed:** Question the architecture (see Phase 4, step 5)
 
@@ -258,7 +258,7 @@ If you catch yourself thinking:
 | "Issue is simple, don't need process" | Simple issues have root causes too. Process is fast for simple bugs. |
 | "Emergency, no time for process" | Systematic debugging is FASTER than guess-and-check thrashing. |
 | "Just try this first, then investigate" | First fix sets the pattern. Do it right from the start. |
-| "I'll write test after confirming fix works" | Untested fixes don't stick. Test first proves it. |
+| "I'll write test after confirming fix works" | Untested fixes don't stick. Test first proves it. On the Prior-Verdict Exit, write it immediately after the fix and prove it red-then-green — "confirming it works" by eye is not proof. |
 | "Multiple fixes at once saves time" | Can't isolate what worked. Causes new bugs. |
 | "Reference too long, I'll adapt the pattern" | Partial understanding guarantees bugs. Read it completely. |
 | "I see the problem, let me fix it" | Seeing symptoms ≠ understanding root cause. |
@@ -271,7 +271,7 @@ If you catch yourself thinking:
 | **1. Root Cause** | Read errors, reproduce, check changes, gather evidence | Understand WHAT and WHY |
 | **2. Pattern** | Find working examples, compare | Identify differences |
 | **3. Hypothesis** | Form theory, test minimally | Confirmed or new hypothesis |
-| **4. Implementation** | Create test, fix, verify | Bug resolved, tests pass |
+| **4. Implementation** | Create test (exit path: fix, then red-green regression), fix, verify | Bug resolved, tests pass |
 
 ## When Process Reveals "No Root Cause"
 
