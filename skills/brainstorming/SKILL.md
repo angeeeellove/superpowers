@@ -16,7 +16,7 @@ hundred decisions they never mention the way they would have made them.
 
 ## Step 0 — Task Sizing (hcj custom, mandatory)
 
-Before anything else, size the task — the team's bootstrap table, or **superpowers:task-sizing** for the detail. **L1/L2 → leave this skill**: build directly (L2 shows the diff afterwards). **L3 → 轻量档**: clarify, confirm intent in one line (改什么/影响面/怎么验证), build on their yes, then leave this skill and build directly — no design doc. **L4 → 常规档** and **L5 → 完整档**: continue from here through approaches, the design doc, and `superpowers:writing-plans`; only L4 and above produce a plan file. Unsure → size up one level; escalate immediately if it grows mid-work.
+Before anything else, size the task — the team's bootstrap table, or **superpowers:task-sizing** for the detail. **L1/L2 → leave this skill**: build directly (L2 shows the diff afterwards; L2 includes 机械修复 — a settled single-module fix restoring intended semantics). **L3 → 轻量档**: clarify, confirm intent in one line (改什么/影响面/怎么验证), build on their yes, then leave this skill and build directly — no design doc. When the root cause is already settled (排查定案) and the fix matches that verdict, the confirmation may defer: build first, then show the diff with a one-line impact note and get their yes before commit. **L4 → 常规档** and **L5 → 完整档**: continue from here through approaches, the design doc, and `superpowers:writing-plans`; only L4 and above produce a plan file. Unsure → size up one level; escalate immediately if it grows mid-work.
 
 ## First: What Do You Actually Know?
 
@@ -315,10 +315,12 @@ Building includes writing product code, scaffolding, installing
 dependencies, creating projects, and invoking an implementation skill.
 Reading and exploring are fine.
 
-Two exceptions. If they opted out of the questions, the skill is done
+Three exceptions. If they opted out of the questions, the skill is done
 and the gate goes with it. A spike they said yes to may be built; it
 stays labeled throwaway, and keeping what it produced is a new request
-that comes back through this gate.
+that comes back through this gate. The L3 轻量档 deferred confirmation
+(root cause settled, fix matches the verdict) may build first — the
+commit waits for their yes on the shown diff.
 
 After the design doc is approved, the next step is the plan: invoke
 superpowers:writing-plans and no other skill.
