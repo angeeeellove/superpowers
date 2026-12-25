@@ -322,7 +322,7 @@ Can't check all boxes? You skipped TDD. Start over.
 
 Bug found? Write failing test reproducing it. Follow TDD cycle. Test proves fix and prevents regression.
 
-Never fix bugs without a test. (On systematic-debugging's Prior-Verdict Exit, a regression test written right after the fix — proven red on pre-fix code first — satisfies this.)
+Never fix bugs without a test. (On systematic-debugging's Prior-Verdict Exit, a regression test written right after the fix — proven red on pre-fix code first — satisfies this, unless the fix hits a test-scoping S1 semantic, which keeps the failing test first.)
 
 ## Final Rule
 

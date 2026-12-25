@@ -25,8 +25,8 @@ The Iron Law demands a root cause — it does not demand redoing an investigatio
 
 1. **Name the verdict and its source** (where it was settled and when).
 2. **Reconcile against current code**: confirm the code path the verdict implicates still matches today's code. If the code changed since the verdict, the verdict is stale or incomplete — re-open Phase 1.
-3. Phase 3 collapses to confirming the single hypothesis the verdict implies; Phase 4 applies as usual, with one adjustment — the failing test may be written after the fix as a regression test, but it must still be proven: run it against the pre-fix code (stash the fix, watch it fail), then against the fix (watch it pass). Anything hitting a test-scoping S1 semantic (money, security, state consistency, concurrency, ...) keeps failing-test-first.
-4. **If the first fix doesn't land, the verdict is stale or incomplete: stop and re-open Phase 1.** The quick exit is for settled bugs, not for trial-and-error; raising back means the full process, including its 3-fix architecture limit.
+3. Phase 3 collapses to confirming the single hypothesis the verdict implies; Phase 4 applies as usual, with one adjustment — the failing test may be written after the fix as a regression test, but it must still be proven: run it against the pre-fix code (stash the fix, watch it fail), then against the fix (watch it pass). The red must be an assertion failure, not a compile error — if the test cannot compile against the pre-fix code, reshape the test (without weakening what it asserts) and re-run. If it never fails, either the test misses the original symptom (sharpen it and re-run) or the current code no longer has the problem — the latter counts as the first fix not landing. Anything hitting a test-scoping S1 semantic (money, security, state consistency, concurrency, ...) keeps failing-test-first.
+4. **"Not landing" = the red-to-green never completes (test stays red after the fix, or never went red on pre-fix code). If the first fix doesn't land, the verdict is stale or incomplete: stop and re-open Phase 1.** The quick exit is for settled bugs, not for trial-and-error; escalating back means the full process, including its 3-fix architecture limit.
 
 ## When to Use
 
@@ -271,7 +271,7 @@ If you catch yourself thinking:
 | **1. Root Cause** | Read errors, reproduce, check changes, gather evidence | Understand WHAT and WHY |
 | **2. Pattern** | Find working examples, compare | Identify differences |
 | **3. Hypothesis** | Form theory, test minimally | Confirmed or new hypothesis |
-| **4. Implementation** | Create test (exit path: fix, then red-green regression), fix, verify | Bug resolved, tests pass |
+| **4. Implementation** | Create test, fix, verify (exit path: red-green regression after fix) | Bug resolved, tests pass |
 
 ## When Process Reveals "No Root Cause"
 
