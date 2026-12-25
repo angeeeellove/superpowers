@@ -107,6 +107,18 @@ check skills/brainstorming/SKILL.md 'L4 → 常规档'            'brainstorming
 check skills/brainstorming/SKILL.md 'L5 → 完整档'            'brainstorming：L5 配对完整档（终审修复）'
 check skills/brainstorming/SKILL.md 'leave this skill and build directly' 'brainstorming：L3 确认后离开本 skill（终审修复）'
 
+# ── hcj.3：机械修复快速道 + 已有定案出口 + L3 确认后置 ──
+check skills/task-sizing/SKILL.md '机械修复四判据' '分级：机械修复四判据（hcj.3）'
+check skills/task-sizing/SKILL.md '机械修复道护栏' '分级：快速道护栏（hcj.3）'
+check skills/task-sizing/SKILL.md '根因已定案、单模块、拉回既有语义的非资损面小 bug 修复' '分级：判例·机械修复L2（hcj.3）'
+absent  skills/task-sizing/SKILL.md '修非资损面 bug' '分级：旧判例行已清除（hcj.3）'
+check skills/task-sizing/SKILL.md 'bug 修复怎么也得到 L3' '分级：借口表新行（hcj.3）'
+check skills/systematic-debugging/SKILL.md 'Prior-Verdict Exit (hcj custom' '调试：已有定案出口节（hcj.3）'
+check skills/systematic-debugging/SKILL.md 'verdict is stale' '调试：定案过期回闸（hcj.3）'
+check skills/brainstorming/SKILL.md 'the confirmation may defer' 'brainstorming：L3 确认后置（hcj.3）'
+check skills/brainstorming/SKILL.md 'Three exceptions' 'brainstorming：HARD-GATE 第三例外（hcj.3）'
+check skills/test-scoping/SKILL.md '已有定案出口降为修复后补回归' '测试：联动映射对齐（hcj.3）'
+
 # ── hcj.7：验收场景前置 ──
 check skills/writing-plans/SKILL.md 'Acceptance Scenarios'            '计划：Acceptance Scenarios 节（hcj）'
 check skills/writing-plans/SKILL.md '验收核对'                        '计划：尾部验收核对节（hcj.1）'
@@ -147,8 +159,8 @@ if [ -f "$TEAM_RULE" ]; then
     check "$TEAM_RULE" "$row" '跨仓：分级表行（team 启动规则）'
   done <<'ROWS'
 | L1 琐碎 | 零行为变化：typo、注释、配置值、纯只读探索 | 直接做，做完说一声做了什么。流程只留：验证收尾 + 轻量档终审 |
-| L2 快速 | 纯新增、无设计取舍、不碰高风险面的样板活（新表增删改查与管理页、新增字段展示、新增独立接口）；被管对象为敏感配置的除外 | 先做后审：直接做，做完贴完整 diff 供核查，随时可要求回滚；终审走轻量档 subagent；新表 DDL 的部署文档/发布单义务照部署纪律独立生效 |
-| L3 常规 | 改既有行为但低风险、无取舍：bug 修复、文案/交互调整、参数校验增强 | **头脑风暴轻量档**：澄清问题 → 意图确认一句话（改什么/影响面/怎么验证）→ 确认后实现；终审派 subagent；不写设计文档、不写计划文件 |
+| L2 快速 | 无设计取舍、不碰高风险面的机械改动：纯新增样板活（新表增删改查与管理页、新增字段展示、新增独立接口），或机械修复（根因已定案、单模块、把实现拉回既有语义）；被管对象为敏感配置的除外 | 先做后审：直接做，做完贴完整 diff 供核查，随时可要求回滚；终审走轻量档 subagent；新表 DDL 的部署文档/发布单义务照部署纪律独立生效 |
+| L3 常规 | 改既有行为但低风险、无取舍：根因未明或跨模块的 bug 修复、文案/交互调整、参数校验增强 | **头脑风暴轻量档**：澄清问题 → 意图确认一句话（改什么/影响面/怎么验证）；根因已定案且改法与排查结论无分歧时确认后置——先做，贴 diff + 一句影响面，确认后提交；终审派 subagent；不写设计文档、不写计划文件 |
 | L4 复杂 | 有设计取舍，或碰高风险面（资损/安全/权限/核心状态流转，或删除、修改既有契约语义），或跨模块行为耦合 | **头脑风暴常规档**：澄清 → 短设计文档 → 计划文件 → 先写测试再实现 → 验证；开发流程件在此全量（仅此级及以上产出计划文件） |
 | L5 项目级 | 跨仓长期需求、架构整改、涉及灰度/发布单/多环境协调、外部协调 | 同 L4，设计文档升完整版 + 独立复审，另加治理件前置：验收场景、灰度三问、发布单（`qg-release-doc` skill）、文档归口（治理中心/项目仓 docs）、跨仓同名分支对齐 |
 ROWS
