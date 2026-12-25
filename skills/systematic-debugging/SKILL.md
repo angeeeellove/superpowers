@@ -1,6 +1,6 @@
 ---
 name: systematic-debugging
-description: Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes
+description: Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes; has a prior-verdict exit when the root cause is already settled
 ---
 
 # Systematic Debugging
@@ -18,6 +18,15 @@ NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST
 ```
 
 If you haven't completed Phase 1, you cannot propose fixes.
+
+## Prior-Verdict Exit (hcj custom)
+
+The Iron Law demands a root cause — it does not demand redoing an investigation that already happened. When the root cause is already settled (a prior investigation session's documented verdict, a ticket's root-cause conclusion, or the project's decision record), cite it instead of re-running Phase 1–2:
+
+1. **Name the verdict and its source** (where it was settled and when).
+2. **Reconcile against current code**: confirm the code path the verdict implicates still matches today's code. If the code changed since the verdict, the verdict is stale — re-open Phase 1.
+3. Phase 3 collapses to confirming the single hypothesis the verdict implies; Phase 4 applies as usual, with one adjustment — the failing test may be written **after** the fix as a regression test, unless the bug touches money/accounting/reward-grant semantics (then failing-test-first stays, per test-scoping S1).
+4. **If the first fix doesn't land, the verdict is stale or incomplete: stop and re-open Phase 1.** The quick exit is for settled bugs, not for trial-and-error.
 
 ## When to Use
 
@@ -174,6 +183,7 @@ You MUST complete each phase before proceeding to the next.
    - Automated test if possible
    - One-off test script if no framework
    - MUST have before fixing
+   - Via the Prior-Verdict Exit: a regression test written after the fix is allowed — except money/accounting/reward-grant semantics (test-first stays)
    - Use the `superpowers:test-driven-development` skill for writing proper failing tests
 
 2. **Implement Single Fix**
