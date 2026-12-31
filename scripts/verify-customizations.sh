@@ -156,6 +156,7 @@ for t in tests/skill-size/test-skill-size.sh tests/skill-layout/test-no-dev-file
 done
 
 # ── 跨仓核对（可选）：team 仓启动规则与本仓 task-sizing 的分级表逐字一致 ──
+# 默认路径=主仓检出（hcj.3 报备试用期常落后于分支）；跑跨仓核对时用 TEAM_REPO 显式指向目标 worktree（如 ~/.teamai/team-repo-hcj3-bugfastlane）
 TEAM_RULE="${TEAM_REPO:-$HOME/.teamai/team-repo}/rules/superpowers-bootstrap.md"
 if [ -f "$TEAM_RULE" ]; then
   while IFS= read -r row; do
