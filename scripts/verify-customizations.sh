@@ -115,6 +115,8 @@ absent  skills/task-sizing/SKILL.md '修非资损面 bug' '分级：旧判例行
 check skills/task-sizing/SKILL.md 'bug 修复怎么也得到 L3' '分级：借口表新行（hcj.3）'
 check skills/task-sizing/SKILL.md '覆盖原症状的回归测试' '分级：机械修复回归测试口径（hcj.3终审）'
 check skills/systematic-debugging/SKILL.md 'Prior-Verdict Exit 已有定案出口' '调试：已有定案出口节（hcj.3）'
+check skills/task-sizing/SKILL.md '走道必报备（hcj.3）' '分级：快速道走道报备（hcj.3报备）'
+check skills/systematic-debugging/SKILL.md 'Announce the exit before touching code' '调试：出口走道报备（hcj.3报备）'
 check skills/systematic-debugging/SKILL.md 'If the first fix doesn' '调试：定案过期回闸（hcj.3终审收紧锚点）'
 check skills/test-driven-development/SKILL.md 'Prior-Verdict Exit' 'TDD：出口指向括注（hcj.3终审）'
 check skills/brainstorming/SKILL.md 'the confirmation may defer' 'brainstorming：L3 确认后置（hcj.3）'
